@@ -1,0 +1,2826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Billu! 🎮🎂</title>
+    <!-- Optional Google Fonts for playful blocky vibe (graceful fallback if offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. GLOBAL RESET & THEME VARIABLES
+        ========================================================= */
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-mid: #1e1b4b;
+            --bg-accent: #312e81;
+            --neon-green: #10b981;
+            --neon-green-glow: #34d399;
+            --neon-pink: #ec4899;
+            --neon-rose: #f43f5e;
+            --neon-yellow: #facc15;
+            --neon-cyan: #22d3ee;
+            --card-bg: rgba(20, 18, 48, 0.82);
+            --card-border: rgba(255, 255, 255, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0f0c29 0%, #241b54 45%, #4c1d95 80%, #831843 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Roblox-style studded grid background */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 36px 36px, 72px 72px, 72px 72px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-block {
+            position: fixed;
+            border-radius: 10px;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: inset 0 -6px 0 rgba(0,0,0,0.3), inset 0 4px 0 rgba(255,255,255,0.35);
+            animation: blockDrift 12s ease-in-out infinite;
+        }
+
+        @keyframes blockDrift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-24px) rotate(12deg); }
+        }
+
+        /* Fullscreen Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Balloon Layer */
+        #balloonLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 25;
+            overflow: hidden;
+        }
+
+        /* Main App Wrapper */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 960px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Reusable Glassy Blocky Card */
+        .game-card {
+            width: 100%;
+            max-width: 580px;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 3px solid var(--card-border);
+            border-radius: 26px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+            animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.72) translateY(24px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--neon-yellow);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        /* Arcade 3D Buttons */
+        .btn-3d {
+            font-family: inherit;
+            font-weight: 700;
+            border: none;
+            border-radius: 16px;
+            padding: 14px 28px;
+            font-size: 1.15rem;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+            position: relative;
+        }
+
+        .btn-3d:active {
+            transform: translateY(5px) !important;
+        }
+
+        .btn-3d:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.4);
+        }
+
+        .btn-lasi {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            border: 2px solid #a7f3d0;
+            box-shadow: 0 7px 0 #065f46, 0 12px 26px rgba(16, 185, 129, 0.45);
+            animation: lasiGlow 2s ease-in-out infinite;
+            min-width: 150px;
+        }
+
+        .btn-lasi:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        @keyframes lasiGlow {
+            0%, 100% { box-shadow: 0 7px 0 #065f46, 0 0 14px rgba(52, 211, 153, 0.4); }
+            50% { box-shadow: 0 7px 0 #065f46, 0 0 28px rgba(52, 211, 153, 0.9); }
+        }
+
+        .btn-billu {
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            border: 2px solid #fecdd3;
+            box-shadow: 0 7px 0 #9f1239, 0 12px 24px rgba(225, 29, 72, 0.35);
+            min-width: 150px;
+            transition: left 0.16s cubic-bezier(0.22, 1, 0.36, 1), top 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s ease;
+            z-index: 45;
+        }
+
+        .btn-cyan {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            border: 2px solid #bae6fd;
+            box-shadow: 0 6px 0 #075985;
+        }
+
+        .btn-yellow {
+            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+            border: 2px solid #fef9c3;
+            color: #1e1b4b;
+            box-shadow: 0 6px 0 #a16207;
+        }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+            border: 2px solid #fbcfe8;
+            box-shadow: 0 6px 0 #9d174d;
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #c084fc 0%, #7c3aed 100%);
+            border: 2px solid #e9d5ff;
+            box-shadow: 0 6px 0 #5b21b6;
+        }
+
+        /* =========================================================
+           2. STAGE 1: TRICK QUESTION
+        ========================================================= */
+        .stage1-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.15;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .stage1-sub {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            margin-bottom: 26px;
+        }
+
+        .btn-arena {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            min-height: 92px;
+        }
+
+        .billu-slot {
+            min-width: 150px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .taunt-msg {
+            margin-top: 22px;
+            min-height: 26px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--neon-yellow);
+            text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+        }
+
+        /* =========================================================
+           3. STAGE 2: REVEAL & BALLOON MISSION
+        ========================================================= */
+        .cheeky-reveal {
+            font-size: clamp(1.45rem, 4vw, 2.2rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, #fde047, #f472b6, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 14px;
+            animation: wiggle 2.2s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-1.5deg) scale(1); }
+            50% { transform: rotate(1.5deg) scale(1.03); }
+        }
+
+        .mission-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 16px;
+            margin-top: 10px;
+        }
+
+        .mission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #facc15, #fb923c, #f43f5e, #34d399);
+            border-radius: 999px;
+            transition: width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+        }
+
+        .unlock-banner {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(250, 204, 21, 0.25));
+            border: 2px solid #fde047;
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .unlock-banner h3 {
+            font-size: 1.45rem;
+            color: #fef08a;
+            margin-bottom: 12px;
+        }
+
+        /* Floating Balloons */
+        .balloon {
+            position: fixed;
+            bottom: -140px;
+            cursor: pointer;
+            pointer-events: auto;
+            z-index: 26;
+            animation: floatUp linear forwards;
+            will-change: transform;
+        }
+
+        .balloon:hover svg {
+            transform: scale(1.12);
+        }
+
+        .balloon svg {
+            transition: transform 0.12s ease;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes floatUp {
+            0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+            25%  { transform: translateY(-30vh) translateX(18px) rotate(5deg); }
+            50%  { transform: translateY(-60vh) translateX(-16px) rotate(-5deg); }
+            75%  { transform: translateY(-90vh) translateX(12px) rotate(4deg); }
+            100% { transform: translateY(-135vh) translateX(-8px) rotate(-3deg); }
+        }
+
+        .pop-particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 40;
+            animation: burstOut 0.55s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        .pop-reward {
+            position: fixed;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fef08a;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+            pointer-events: none;
+            z-index: 50;
+            animation: riseFade 0.75s ease-out forwards;
+        }
+
+        /* Special Video Balloon Symbol Badge */
+        .video-balloon-badge {
+            position: absolute;
+            top: 22%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 12, 41, 0.88);
+            border: 2px solid #fde047;
+            color: #fde047;
+            font-size: 0.95rem;
+            border-radius: 999px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+            pointer-events: none;
+        }
+
+        /* Photo Thumbnail Inside Floating Balloons */
+        .balloon-photo-thumb {
+            position: absolute;
+            top: 11%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 66%;
+            height: 52%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+        }
+
+        /* Memory / Ad Popup Modal */
+        .media-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 28, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 120;
+            animation: popIn 0.28s ease-out;
+        }
+
+        .media-modal-card {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(160deg, rgba(30, 27, 75, 0.98), rgba(76, 29, 149, 0.96));
+            border: 3px solid rgba(250, 204, 21, 0.65);
+            border-radius: 24px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .media-modal-stage {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0f0c29;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-modal-stage img,
+        .media-modal-stage video,
+        .media-modal-stage canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* =========================================================
+           4. STAGE 3 & 4: PARTY ROOM SCENE
+        ========================================================= */
+        .room-wrapper {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .room-scene {
+            position: relative;
+            width: 100%;
+            height: 410px;
+            border-radius: 26px;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+            overflow: hidden;
+            background: linear-gradient(180deg, #1b173c 0%, #2b2458 68%, #3f2e6c 68%, #2a1d4a 100%);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+            transition: background 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        .room-scene.lights-on {
+            background: linear-gradient(180deg, #2d2057 0%, #4b2d7a 68%, #593372 68%, #37204d 100%);
+            box-shadow: 0 0 45px rgba(250, 204, 21, 0.35), 0 22px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Cozy Window on Back Wall */
+        .room-window {
+            position: absolute;
+            top: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 92px;
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            border: 6px solid #64748b;
+            border-radius: 10px;
+            box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.25);
+            overflow: hidden;
+        }
+
+        .room-window::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to right, transparent 48%, #64748b 48%, #64748b 52%, transparent 52%),
+                linear-gradient(to bottom, transparent 47%, #64748b 47%, #64748b 53%, transparent 53%);
+        }
+
+        .window-moon {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fef08a;
+            box-shadow: 0 0 12px #fde047;
+        }
+
+        /* Wooden Checkered Floor Pattern */
+        .room-floor-lines {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 32%;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.06) 2px, transparent 2px);
+            background-size: 64px 100%;
+            pointer-events: none;
+        }
+
+        /* Ambient Glow overlay when lights turn on */
+        .ambient-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 18%, rgba(254, 240, 138, 0.28), transparent 62%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .room-scene.lights-on .ambient-glow {
+            opacity: 1;
+        }
+
+        /* --- BUNTING BANNERS --- */
+        .banners-container {
+            position: absolute;
+            top: -120px;
+            left: 0;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 15;
+            transition: top 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .banners-container.show {
+            top: 8px;
+        }
+
+        .bunting-row {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            flex-wrap: nowrap;
+            border-top: 3px solid #fef08a;
+            padding-top: 2px;
+        }
+
+        .flag {
+            width: 28px;
+            height: 34px;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 3px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #1e1b4b;
+            transform-origin: top center;
+            animation: flagSway 2.4s ease-in-out infinite;
+        }
+
+        .flag:nth-child(even) {
+            animation-delay: -1.2s;
+        }
+
+        @keyframes flagSway {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+
+        /* --- FAIRY STRING LIGHTS --- */
+        .fairy-lights {
+            position: absolute;
+            top: 52px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 12px;
+            border-top: 2px solid rgba(255, 255, 255, 0.35);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 14;
+            pointer-events: none;
+        }
+
+        .fairy-lights.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bulb {
+            width: 14px;
+            height: 18px;
+            border-radius: 50% 50% 60% 60%;
+            margin-top: -2px;
+            animation: twinkle 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.65; transform: scale(0.92); filter: brightness(0.9); }
+            100% { opacity: 1; transform: scale(1.12); filter: brightness(1.4); }
+        }
+
+        /* --- BLOCKY ROBLOX FRIENDS --- */
+        .friends-layer {
+            position: absolute;
+            bottom: 34px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 24px;
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        .friend-group {
+            display: flex;
+            gap: 18px;
+            align-items: flex-end;
+        }
+
+        .roblox-friend {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(60px) scale(0.6);
+            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .roblox-friend.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            animation: friendJump 0.85s ease-in-out infinite;
+        }
+
+        .roblox-friend:nth-child(2) {
+            animation-delay: -0.3s;
+        }
+
+        @keyframes friendJump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .speech-bubble {
+            position: absolute;
+            bottom: 108px;
+            background: #ffffff;
+            color: #1e1b4b;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: bubbleBob 1.5s ease-in-out infinite;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+        }
+
+        @keyframes bubbleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .rbx-head {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            position: relative;
+            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18);
+        }
+
+        .rbx-eyes {
+            position: absolute;
+            top: 12px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .rbx-eyes span {
+            width: 5px;
+            height: 5px;
+            background: #111827;
+            border-radius: 50%;
+        }
+
+        .rbx-smile {
+            position: absolute;
+            bottom: 7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 7px;
+            border-bottom: 3px solid #111827;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .rbx-body-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 2px;
+            margin-top: 2px;
+        }
+
+        .rbx-arm {
+            width: 11px;
+            height: 28px;
+            border-radius: 4px;
+            transform-origin: top center;
+        }
+
+        .rbx-arm.left {
+            animation: clapLeft 0.45s ease-in-out infinite alternate;
+        }
+
+        .rbx-arm.right {
+            animation: clapRight 0.45s ease-in-out infinite alternate;
+        }
+
+        @keyframes clapLeft {
+            0% { transform: rotate(-125deg); }
+            100% { transform: rotate(-35deg); }
+        }
+
+        @keyframes clapRight {
+            0% { transform: rotate(125deg); }
+            100% { transform: rotate(35deg); }
+        }
+
+        .rbx-torso {
+            width: 34px;
+            height: 32px;
+            border-radius: 4px;
+            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2);
+        }
+
+        .rbx-legs {
+            display: flex;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .rbx-leg {
+            width: 14px;
+            height: 24px;
+            border-radius: 0 0 4px 4px;
+            background: #1e293b;
+        }
+
+        /* --- CENTER TABLE & BIRTHDAY CAKE --- */
+        .table-area {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 16;
+        }
+
+        .cake-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.4) translateY(30px);
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-bottom: -4px;
+        }
+
+        .cake-container.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .candles-row {
+            display: flex;
+            gap: 14px;
+            margin-bottom: -2px;
+            z-index: 2;
+        }
+
+        .candle {
+            position: relative;
+            width: 10px;
+            height: 28px;
+            border-radius: 3px;
+            background: repeating-linear-gradient(
+                45deg,
+                #fef08a,
+                #fef08a 4px,
+                #f43f5e 4px,
+                #f43f5e 8px
+            );
+        }
+
+        .flame {
+            position: absolute;
+            top: -17px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 18px;
+            background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fde047 35%, #f97316 80%, transparent 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 14px #facc15, 0 0 24px #f97316;
+            animation: flicker 0.18s infinite alternate;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            animation: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(0.95) rotate(-3deg); }
+            100% { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+        }
+
+        .smoke-puff {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(226, 232, 240, 0.85);
+            pointer-events: none;
+            animation: smokeRise 1.3s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.9; }
+            100% { transform: translate(calc(-50% + var(--sx, 10px)), -55px) scale(2.2); opacity: 0; }
+        }
+
+        .cake-tier-top {
+            width: 96px;
+            height: 30px;
+            background: #f472b6;
+            border-radius: 10px 10px 4px 4px;
+            border-top: 8px solid #fff7ed;
+            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.12);
+        }
+
+        .cake-tier-bottom {
+            width: 136px;
+            height: 40px;
+            background: #fbbf24;
+            border-radius: 8px 8px 6px 6px;
+            border-top: 9px solid #fff7ed;
+            box-shadow: inset 0 -6px 0 rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #78350f;
+            letter-spacing: 0.5px;
+        }
+
+        .table-top {
+            width: 196px;
+            height: 16px;
+            background: #7c2d12;
+            border-top: 4px solid #b45309;
+            border-radius: 6px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.45);
+        }
+
+        .table-legs {
+            width: 162px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .table-leg {
+            width: 16px;
+            height: 48px;
+            background: #451a03;
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* Controls Bar Below Room */
+        .controls-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--card-border);
+            border-radius: 22px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .controls-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fef08a;
+            margin-bottom: 12px;
+        }
+
+        .controls-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .controls-grid .btn-3d {
+            padding: 11px 18px;
+            font-size: 0.96rem;
+        }
+
+        /* Final Card Overlay Inside Stage 4 */
+        .finale-card {
+            margin-top: 12px;
+            padding: 18px 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(236, 72, 153, 0.28));
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .finale-card h2 {
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            color: #fef08a;
+            margin-bottom: 6px;
+        }
+
+        .finale-card p {
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 14px;
+        }
+
+        /* =========================================================
+           5. QUICK SKIP BUTTON & STAGE 5: MEMORIES SHOWCASE
+        ========================================================= */
+        .quick-memories-btn {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 55;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+            background: rgba(236, 72, 153, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .quick-memories-btn:hover {
+            transform: scale(1.06);
+            background: rgba(236, 72, 153, 1);
+        }
+
+        /* Floating Hearts & Sparkles Layer (Stage 5) */
+        #heartsLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            font-size: 1.2rem;
+            opacity: 0;
+            pointer-events: none;
+            animation: heartRise linear forwards;
+        }
+
+        @keyframes heartRise {
+            0%   { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+            15%  { opacity: 0.78; }
+            85%  { opacity: 0.55; }
+            100% { transform: translateY(-110vh) scale(1.25) rotate(24deg); opacity: 0; }
+        }
+
+        .memories-wrapper {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 15;
+        }
+
+        .memories-header {
+            text-align: center;
+        }
+
+        .memories-header h2 {
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+            background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .memories-header p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+        }
+
+        /* Cinematic Polaroid / Glass Showcase Frame */
+        .memory-polaroid {
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.32);
+            border-radius: 26px;
+            padding: 16px 16px 20px;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.55),
+                0 0 38px rgba(236, 72, 153, 0.28),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3);
+            transition: transform 0.35s ease;
+        }
+
+        .memory-media-stage {
+            position: relative;
+            width: 100%;
+            height: min(56vh, 410px);
+            border-radius: 18px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .memory-media-stage img,
+        .memory-media-stage video,
+        .memory-media-stage canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.65s ease;
+        }
+
+        .memory-media-stage img.ken-burns {
+            animation: kenBurnsZoom 6.2s ease-out forwards;
+        }
+
+        @keyframes kenBurnsZoom {
+            0%   { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
+        }
+
+        .memory-fade-out {
+            opacity: 0 !important;
+        }
+
+        .memory-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(49, 46, 129, 0.92), rgba(131, 24, 67, 0.92));
+            color: #fff;
+            gap: 10px;
+        }
+
+        .memory-fallback-icon {
+            font-size: 3rem;
+        }
+
+        .memory-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            color: #fde047;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            z-index: 4;
+        }
+
+        .memory-caption-bar {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 0 6px;
+        }
+
+        .memory-caption {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .memory-sub {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 500;
+        }
+
+        /* Queue Dots */
+        .queue-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .queue-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            border: none;
+            cursor: pointer;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .queue-dot.active {
+            width: 30px;
+            background: linear-gradient(90deg, #fde047, #f472b6);
+            box-shadow: 0 0 10px rgba(244, 114, 182, 0.8);
+        }
+
+        /* Controls Bar for Memories */
+        .memories-controls {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--card-border);
+            border-radius: 22px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .memories-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .memories-btn-row .btn-3d {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            border-radius: 14px;
+        }
+
+        .music-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.9);
+            width: 100%;
+        }
+
+        .volume-slider {
+            width: 110px;
+            accent-color: #f472b6;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            border: 2px solid #a7f3d0;
+            box-shadow: 0 5px 0 #065f46;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 9px 15px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .file-upload-label:active {
+            transform: translateY(4px);
+        }
+
+        /* Responsive Tweaks for Mobile */
+        @media (max-width: 640px) {
+            .room-scene {
+                height: 360px;
+            }
+            .friends-layer {
+                padding: 0 8px;
+            }
+            .friend-group {
+                gap: 6px;
+            }
+            .roblox-friend {
+                transform: scale(0.8);
+            }
+            .speech-bubble {
+                font-size: 0.62rem;
+                padding: 4px 6px;
+            }
+            .table-top {
+                width: 162px;
+            }
+            .table-legs {
+                width: 132px;
+            }
+            .flag {
+                width: 21px;
+                height: 26px;
+                font-size: 0.6rem;
+            }
+            .memory-media-stage {
+                height: 300px;
+            }
+            .memory-caption {
+                font-size: 1rem;
+            }
+            .quick-memories-btn {
+                font-size: 0.76rem;
+                padding: 7px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Roblox Grid & Floating Studs -->
+    <div class="bg-grid"></div>
+    <div class="floating-block" style="width:62px;height:62px;background:#22d3ee;top:8%;left:6%;"></div>
+    <div class="floating-block" style="width:86px;height:86px;background:#ec4899;bottom:10%;right:7%;animation-delay:-4s;"></div>
+    <div class="floating-block" style="width:52px;height:52px;background:#facc15;top:24%;right:11%;animation-delay:-7s;"></div>
+    <div class="floating-block" style="width:74px;height:74px;background:#10b981;bottom:18%;left:9%;animation-delay:-2s;"></div>
+
+    <!-- Quick Jump to Memories Button -->
+    <button id="btnQuickMemories" type="button" class="quick-memories-btn">Memories 💖</button>
+
+    <!-- Floating Hearts & Sparkles Layer (Stage 5) -->
+    <div id="heartsLayer"></div>
+
+    <!-- Fullscreen Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Floating Balloons Layer -->
+    <div id="balloonLayer"></div>
+
+    <!-- Main Application Shell -->
+    <main class="app-shell">
+
+        <!-- =====================================================
+             STAGE 1: THE TRICK QUESTION
+        ====================================================== -->
+        <section id="stage1" class="game-card">
+            <div class="badge">🎮 Roblox Buddies Verification</div>
+            <h1 class="stage1-title">Who is handsome? 😎</h1>
+            <p class="stage1-sub">Be honest Billu, pick the right answer to unlock your birthday room!</p>
+
+            <div class="btn-arena">
+                <!-- Option 1: Lasi -->
+                <button id="btnLasi" type="button" class="btn-3d btn-lasi">Lasi</button>
+
+                <!-- Option 2: Billu (Placeholder keeps layout clean when escaping) -->
+                <div id="billuSlot" class="billu-slot">
+                    <button id="btnBillu" type="button" class="btn-3d btn-billu">Billu</button>
+                </div>
+            </div>
+
+            <p id="tauntText" class="taunt-msg"></p>
+        </section>
+
+        <!-- =====================================================
+             STAGE 2: REVEAL & BALLOON POPPING MISSION
+        ====================================================== -->
+        <section id="stage2" class="game-card hidden">
+            <div class="badge">🔓 Stage 2: Cake Mission</div>
+            <div class="cheeky-reveal">muheheheh ik am handsome than u 😈</div>
+
+            <div class="mission-box">
+                <div class="mission-header">
+                    <span>Pop 10 balloons to buy the cake &amp; candles! 🎂🕯️</span>
+                    <span id="missionCount" style="color:#fde047; white-space:nowrap;">0 / 10</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <p id="balloonHint" style="margin-top:14px; font-size:0.92rem; color:rgba(255,255,255,0.85);">
+                👆 Tap or click the floating balloons rising up!
+            </p>
+
+            <!-- Shown once 10 balloons are popped -->
+            <div id="unlockBanner" class="unlock-banner hidden">
+                <h3>Cake &amp; Candles Unlocked! 🛒🎂</h3>
+                <button id="btnGoRoom" type="button" class="btn-3d btn-yellow">
+                    Let's Decor the Room! 🎉
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 3 & 4: PARTY ROOM DECORATION & CANDLE BLOWING
+        ====================================================== -->
+        <section id="stage3" class="room-wrapper hidden">
+
+            <!-- Interactive Room Scene -->
+            <div id="roomScene" class="room-scene">
+                <div class="ambient-glow"></div>
+
+                <!-- Bunting Banners -->
+                <div id="bannersContainer" class="banners-container">
+                    <div id="buntingRowTop" class="bunting-row"></div>
+                    <div id="buntingRowBottom" class="bunting-row" style="margin-top:4px;"></div>
+                </div>
+
+                <!-- Fairy String Lights -->
+                <div id="fairyLights" class="fairy-lights"></div>
+
+                <!-- Window -->
+                <div class="room-window">
+                    <div class="window-moon"></div>
+                </div>
+
+                <div class="room-floor-lines"></div>
+
+                <!-- Blocky Roblox Friends Layer -->
+                <div class="friends-layer">
+                    <!-- Left Group -->
+                    <div class="friend-group">
+                        <div class="roblox-friend" data-friend="1">
+                            <div class="speech-bubble">HAPPY BIRTHDAY BILLU!</div>
+                            <div class="rbx-head" style="background:#fde047;">
+                                <div class="rbx-eyes"><span></span><span></span></div>
+                                <div class="rbx-smile"></div>
+                            </div>
+                            <div class="rbx-body-row">
+                                <div class="rbx-arm left" style="background:#fde047;"></div>
+                                <div class="rbx-torso" style="background:#0ea5e9;"></div>
+                                <div class="rbx-arm right" style="background:#fde047;"></div>
+                            </div>
+                            <div class="rbx-legs">
+                                <div class="rbx-leg"></div>
+                                <div class="rbx-leg"></div>
+                            </div>
+                        </div>
+
+                        <div class="roblox-friend" data-friend="2">
+                            <div class="speech-bubble">*clap clap clap*</div>
+                            <div class="rbx-head" style="background:#fdba74;">
+                                <div class="rbx-eyes"><span></span><span></span></div>
+                                <div class="rbx-smile"></div>
+                            </div>
+                            <div class="rbx-body-row">
+                                <div class="rbx-arm left" style="background:#fdba74;"></div>
+                                <div class="rbx-torso" style="background:#ec4899;"></div>
+                                <div class="rbx-arm right" style="background:#fdba74;"></div>
+                            </div>
+                            <div class="rbx-legs">
+                                <div class="rbx-leg"></div>
+                                <div class="rbx-leg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Group -->
+                    <div class="friend-group">
+                        <div class="roblox-friend" data-friend="3">
+                            <div class="speech-bubble">WOOHOO! 🎉</div>
+                            <div class="rbx-head" style="background:#fef08a;">
+                                <div class="rbx-eyes"><span></span><span></span></div>
+                                <div class="rbx-smile"></div>
+                            </div>
+                            <div class="rbx-body-row">
+                                <div class="rbx-arm left" style="background:#fef08a;"></div>
+                                <div class="rbx-torso" style="background:#10b981;"></div>
+                                <div class="rbx-arm right" style="background:#fef08a;"></div>
+                            </div>
+                            <div class="rbx-legs">
+                                <div class="rbx-leg"></div>
+                                <div class="rbx-leg"></div>
+                            </div>
+                        </div>
+
+                        <div class="roblox-friend" data-friend="4">
+                            <div class="speech-bubble">LASI &amp; BILLU W!</div>
+                            <div class="rbx-head" style="background:#fcd34d;">
+                                <div class="rbx-eyes"><span></span><span></span></div>
+                                <div class="rbx-smile"></div>
+                            </div>
+                            <div class="rbx-body-row">
+                                <div class="rbx-arm left" style="background:#fcd34d;"></div>
+                                <div class="rbx-torso" style="background:#8b5cf6;"></div>
+                                <div class="rbx-arm right" style="background:#fcd34d;"></div>
+                            </div>
+                            <div class="rbx-legs">
+                                <div class="rbx-leg"></div>
+                                <div class="rbx-leg"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Table & Cake -->
+                <div class="table-area">
+                    <div id="cakeContainer" class="cake-container">
+                        <div class="candles-row" id="candlesRow">
+                            <div class="candle"><div class="flame"></div></div>
+                            <div class="candle"><div class="flame"></div></div>
+                            <div class="candle"><div class="flame"></div></div>
+                        </div>
+                        <div class="cake-tier-top"></div>
+                        <div class="cake-tier-bottom">BILLU 🎂</div>
+                    </div>
+                    <div class="table-top"></div>
+                    <div class="table-legs">
+                        <div class="table-leg"></div>
+                        <div class="table-leg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decoration & Action Controls -->
+            <div class="controls-panel">
+                <div id="controlsTitle" class="controls-title">
+                    Let's Decor the Room! Tap the buttons below 👇
+                </div>
+
+                <div class="controls-grid">
+                    <button id="btnAddBanners" type="button" class="btn-3d btn-pink">Add Banners 🚩</button>
+                    <button id="btnAddLights" type="button" class="btn-3d btn-yellow">Add Lights ✨</button>
+                    <button id="btnInvitePeople" type="button" class="btn-3d btn-purple">Invite People 🧑‍🤝‍🧑</button>
+                    <button id="btnWatchAd" type="button" class="btn-3d btn-pink hidden">Watch Ad to Blow Candles 🎬</button>
+                    <button id="btnBlowCandles" type="button" class="btn-3d btn-cyan hidden">Blow the Candles! 💨</button>
+                </div>
+
+                <!-- Final Message Card (Stage 4) -->
+                <div id="finaleCard" class="finale-card hidden">
+                    <h2>YAY!! Happy Birthday Billu! 🎉🎂</h2>
+                    <p>
+                        From random Roblox lobbies to being an awesome bro — wishing you infinite W's, zero lag, tons of cake, and the best year ahead!
+                        <br><strong style="color:#34d399;">— Your handsome friend, Lasi 😎</strong>
+                    </p>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+                        <button id="btnGoMemories" type="button" class="btn-3d btn-pink">Relive Our Memories 💖</button>
+                        <button id="btnReplay" type="button" class="btn-3d btn-yellow">Replay Party 🔁</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 5: HEART-TOUCHING RANDOM MEMORIES SHOWCASE
+        ====================================================== -->
+        <section id="stage5" class="memories-wrapper hidden">
+            <div class="memories-header">
+                <h2>Our Best Memories Together 💖</h2>
+                <p>Randomly shuffled moments of Lasi, Billu &amp; the squad</p>
+            </div>
+
+            <!-- Cinematic Polaroid Card -->
+            <div class="memory-polaroid">
+                <div id="memoryMediaStage" class="memory-media-stage">
+                    <span id="memoryBadge" class="memory-badge">Memory 1 / 6</span>
+                    <!-- Dynamic photo/video rendered here -->
+                </div>
+                <div class="memory-caption-bar">
+                    <div>
+                        <div id="memoryCaption" class="memory-caption">Goofy Roblox Nights 🎮</div>
+                        <div id="memorySub" class="memory-sub">Shuffled just for Billu</div>
+                    </div>
+                    <span id="memoryTypeIcon" style="font-size:1.5rem;">📸</span>
+                </div>
+            </div>
+
+            <!-- Randomized Queue Dots -->
+            <div id="queueDots" class="queue-dots"></div>
+
+            <!-- Slideshow & Music Controls -->
+            <div class="memories-controls">
+                <div class="memories-btn-row">
+                    <button id="btnPrevMem" type="button" class="btn-3d btn-purple">⏮ Prev</button>
+                    <button id="btnTogglePlay" type="button" class="btn-3d btn-cyan">⏸ Pause</button>
+                    <button id="btnShuffleNext" type="button" class="btn-3d btn-pink">🔀 Shuffle Next</button>
+                    <button id="btnReplayFromMem" type="button" class="btn-3d btn-yellow">🔁 Replay Party</button>
+                </div>
+
+                <div class="music-bar">
+                    <button id="btnToggleMusic" type="button" class="btn-3d btn-purple" style="padding:7px 14px;font-size:0.85rem;">
+                        🎵 Music: ON
+                    </button>
+                    <label style="display:flex;align-items:center;gap:6px;">
+                        <span>Vol</span>
+                        <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.45" class="volume-slider">
+                    </label>
+                    <label class="file-upload-label" title="Load your local photos & videos into the slideshow">
+                        + Load Local Photos/Videos
+                        <input id="localMediaInput" type="file" accept="image/*,video/*" multiple style="display:none;">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Memory / Fake Ad Modal Overlay -->
+    <div id="mediaModal" class="media-modal-overlay hidden">
+        <div class="media-modal-card">
+            <div id="mediaModalBadge" class="badge" style="margin-bottom:6px;">🎬 Bonus Memory</div>
+            <h3 id="mediaModalTitle" style="font-size:1.25rem;color:#fef08a;">Surprise Clip!</h3>
+            <div id="mediaModalStage" class="media-modal-stage"></div>
+            <p id="mediaModalSub" style="font-size:0.88rem;color:rgba(255,255,255,0.85);margin-bottom:14px;"></p>
+            <button id="btnCloseMediaModal" type="button" class="btn-3d btn-yellow" style="padding:10px 22px;font-size:0.95rem;">
+                Close &amp; Continue 🎉
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. AUDIO ENGINE (Pure Web Audio API - Zero External Files)
+        ========================================================= */
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.12, type = 'triangle', volume = 0.12, startOffset = 0) {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+            gain.gain.setValueAtTime(volume, ctx.currentTime + startOffset);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + startOffset);
+            osc.stop(ctx.currentTime + startOffset + duration);
+        }
+
+        function playBoing() {
+            playTone(260 + Math.random() * 140, 0.09, 'sine', 0.12);
+        }
+
+        function playPopSound() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            // Short noise burst + pitch drop for realistic crisp pop
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(580, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.22, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.1);
+        }
+
+        function playClap() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            for (let c = 0; c < 4; c++) {
+                const start = ctx.currentTime + c * 0.18;
+                const bufferSize = ctx.sampleRate * 0.06;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1200;
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.18, start);
+                gain.gain.exponentialRampToValueAtTime(0.01, start + 0.06);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(start);
+            }
+        }
+
+        function playBlowAndCheer() {
+            // Quick "whoosh" for blowing candles
+            const ctx = getAudioCtx();
+            if (ctx) {
+                const bufferSize = ctx.sampleRate * 0.4;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 700;
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start();
+            }
+
+            // Happy birthday-inspired chime melody + applause
+            const notes = [261.63, 261.63, 293.66, 261.63, 349.23, 329.63];
+            notes.forEach((n, idx) => {
+                playTone(n, 0.24, 'triangle', 0.14, 0.35 + idx * 0.22);
+            });
+            setTimeout(playClap, 450);
+            setTimeout(playClap, 1300);
+        }
+
+        function playUnlockFanfare() {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                playTone(freq, 0.2, 'triangle', 0.14, i * 0.1);
+            });
+        }
+
+        /* --- HEART-TOUCHING AMBIENT PIANO & PAD MUSIC ENGINE --- */
+        let musicPlaying = false;
+        let musicMasterGain = null;
+        let musicTimer = null;
+        let chordStep = 0;
+
+        // Emotional slow-tempo progression: Cmaj7 -> G6 -> Am7 -> Fmaj7
+        const emotionalChords = [
+            { pad: [130.81, 164.81, 196.00, 246.94], arp: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63] }, // Cmaj7
+            { pad: [98.00, 123.47, 146.83, 164.81],  arp: [196.00, 246.94, 293.66, 329.63, 392.00, 329.63, 293.66, 246.94] }, // G6
+            { pad: [110.00, 130.81, 164.81, 196.00], arp: [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63] }, // Am7
+            { pad: [87.31, 110.00, 130.81, 164.81],  arp: [174.61, 220.00, 261.63, 329.63, 349.23, 329.63, 261.63, 220.00] }  // Fmaj7
+        ];
+
+        function initMusicBus() {
+            const ctx = getAudioCtx();
+            if (!ctx) return null;
+            if (!musicMasterGain) {
+                musicMasterGain = ctx.createGain();
+                const volSlider = document.getElementById('musicVolume');
+                musicMasterGain.gain.value = volSlider ? parseFloat(volSlider.value) * 0.42 : 0.18;
+
+                // Soft delay echo for dreamy reverb feel
+                const delay = ctx.createDelay(1.0);
+                delay.delayTime.value = 0.36;
+                const feedback = ctx.createGain();
+                feedback.gain.value = 0.34;
+                const wetFilter = ctx.createBiquadFilter();
+                wetFilter.type = 'lowpass';
+                wetFilter.frequency.value = 1400;
+
+                musicMasterGain.connect(ctx.destination);
+                musicMasterGain.connect(delay);
+                delay.connect(wetFilter);
+                wetFilter.connect(feedback);
+                feedback.connect(delay);
+                wetFilter.connect(ctx.destination);
+            }
+            return musicMasterGain;
+        }
+
+        function playSoftPad(freqs, duration = 4.6) {
+            const ctx = getAudioCtx();
+            const bus = initMusicBus();
+            if (!ctx || !bus || !musicPlaying) return;
+
+            const now = ctx.currentTime;
+            freqs.forEach((f) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, now);
+
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.linearRampToValueAtTime(0.11, now + 1.1);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(g);
+                g.connect(bus);
+                osc.start(now);
+                osc.stop(now + duration + 0.1);
+            });
+        }
+
+        function playPianoNote(freq, startOffset = 0, duration = 1.9) {
+            const ctx = getAudioCtx();
+            const bus = initMusicBus();
+            if (!ctx || !bus || !musicPlaying) return;
+
+            const now = ctx.currentTime + startOffset;
+            const osc = ctx.createOscillator();
+            const harmonic = ctx.createOscillator();
+            const g = ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            harmonic.type = 'sine';
+            harmonic.frequency.setValueAtTime(freq * 2, now);
+
+            const hGain = ctx.createGain();
+            hGain.gain.value = 0.22;
+
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.18, now + 0.045);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(g);
+            harmonic.connect(hGain);
+            hGain.connect(g);
+            g.connect(bus);
+
+            osc.start(now);
+            harmonic.start(now);
+            osc.stop(now + duration + 0.08);
+            harmonic.stop(now + duration + 0.08);
+        }
+
+        function scheduleChord() {
+            if (!musicPlaying) return;
+            const chord = emotionalChords[chordStep % emotionalChords.length];
+            playSoftPad(chord.pad, 4.6);
+            chord.arp.forEach((note, i) => {
+                playPianoNote(note, i * 0.55, 2.2);
+            });
+            chordStep++;
+        }
+
+        function startAmbientMusic() {
+            getAudioCtx();
+            if (musicPlaying) return;
+            musicPlaying = true;
+            initMusicBus();
+            scheduleChord();
+            musicTimer = setInterval(scheduleChord, 4400);
+            updateMusicButtonUI();
+        }
+
+        function stopAmbientMusic() {
+            musicPlaying = false;
+            if (musicTimer) {
+                clearInterval(musicTimer);
+                musicTimer = null;
+            }
+            updateMusicButtonUI();
+        }
+
+        function updateMusicButtonUI() {
+            const btn = document.getElementById('btnToggleMusic');
+            if (btn) btn.textContent = musicPlaying ? '🎵 Music: ON' : '🔇 Music: OFF';
+        }
+
+        /* =========================================================
+           2. DOM REFERENCES & STATE
+        ========================================================= */
+        const stage1 = document.getElementById('stage1');
+        const stage2 = document.getElementById('stage2');
+        const stage3 = document.getElementById('stage3');
+        const stage5 = document.getElementById('stage5');
+
+        const btnQuickMemories = document.getElementById('btnQuickMemories');
+        const btnGoMemories = document.getElementById('btnGoMemories');
+        const heartsLayer = document.getElementById('heartsLayer');
+
+        const memoryMediaStage = document.getElementById('memoryMediaStage');
+        const memoryCaptionEl = document.getElementById('memoryCaption');
+        const memorySubEl = document.getElementById('memorySub');
+        const memoryTypeIconEl = document.getElementById('memoryTypeIcon');
+        const queueDotsEl = document.getElementById('queueDots');
+
+        const btnPrevMem = document.getElementById('btnPrevMem');
+        const btnTogglePlay = document.getElementById('btnTogglePlay');
+        const btnShuffleNext = document.getElementById('btnShuffleNext');
+        const btnReplayFromMem = document.getElementById('btnReplayFromMem');
+        const btnToggleMusic = document.getElementById('btnToggleMusic');
+        const musicVolume = document.getElementById('musicVolume');
+        const localMediaInput = document.getElementById('localMediaInput');
+
+        // Stage 1, 2, 3 & 4 DOM references
+        const btnLasi = document.getElementById('btnLasi');
+        const btnBillu = document.getElementById('btnBillu');
+        const billuSlot = document.getElementById('billuSlot');
+        const tauntText = document.getElementById('tauntText');
+
+        const balloonLayer = document.getElementById('balloonLayer');
+        const missionCountEl = document.getElementById('missionCount');
+        const progressFill = document.getElementById('progressFill');
+        const balloonHint = document.getElementById('balloonHint');
+        const unlockBanner = document.getElementById('unlockBanner');
+        const btnGoRoom = document.getElementById('btnGoRoom');
+
+        const roomScene = document.getElementById('roomScene');
+        const bannersContainer = document.getElementById('bannersContainer');
+        const fairyLights = document.getElementById('fairyLights');
+        const cakeContainer = document.getElementById('cakeContainer');
+        const btnAddBanners = document.getElementById('btnAddBanners');
+        const btnAddLights = document.getElementById('btnAddLights');
+        const btnInvitePeople = document.getElementById('btnInvitePeople');
+        const btnWatchAd = document.getElementById('btnWatchAd');
+        const btnBlowCandles = document.getElementById('btnBlowCandles');
+        const controlsTitle = document.getElementById('controlsTitle');
+        const finaleCard = document.getElementById('finaleCard');
+        const btnReplay = document.getElementById('btnReplay');
+
+        const mediaModal = document.getElementById('mediaModal');
+        const mediaModalBadge = document.getElementById('mediaModalBadge');
+        const mediaModalTitle = document.getElementById('mediaModalTitle');
+        const mediaModalStage = document.getElementById('mediaModalStage');
+        const mediaModalSub = document.getElementById('mediaModalSub');
+        const btnCloseMediaModal = document.getElementById('btnCloseMediaModal');
+
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+
+        const GOAL_BALLOONS = 10;
+        let billuEscaping = false;
+        let tauntIndex = 0;
+        let poppedCount = 0;
+        let balloonInterval = null;
+        let decorState = { banners: false, lights: false, people: false };
+        let candlesBlown = false;
+        let adWatched = false;
+        let adCountdownTimer = null;
+        let modalCloseCallback = null;
+        let confettiPieces = [];
+        let confettiRaf = null;
+
+        /* =========================================================
+           3. STAGE 1: ESCAPING BILLU BUTTON & LASI REVEAL
+        ========================================================= */
+        const taunts = [
+            "Nice try, Billu! 😂",
+            "Too slow! Click Lasi instead 😎",
+            "Nope! You can't catch me 🏃💨",
+            "Lasi is clearly more handsome!",
+            "Skill issue bro! Press Lasi 🎮",
+            "Muheheheh, stop chasing me!"
+        ];
+
+        function moveBilluButton() {
+            if (!billuEscaping) {
+                billuEscaping = true;
+                btnBillu.style.position = 'fixed';
+                document.body.appendChild(btnBillu);
+            }
+
+            const btnRect = btnBillu.getBoundingClientRect();
+            const pad = 20;
+            const maxX = Math.max(pad, window.innerWidth - btnRect.width - pad);
+            const maxY = Math.max(pad, window.innerHeight - btnRect.height - pad);
+
+            const nextX = pad + Math.random() * (maxX - pad);
+            const nextY = pad + Math.random() * (maxY - pad);
+
+            btnBillu.style.left = `${nextX}px`;
+            btnBillu.style.top = `${nextY}px`;
+            btnBillu.style.transform = `rotate(${(Math.random() - 0.5) * 20}deg)`;
+
+            tauntText.textContent = taunts[tauntIndex % taunts.length];
+            tauntIndex++;
+            playBoing();
+        }
+
+        btnBillu.addEventListener('mouseenter', moveBilluButton);
+        btnBillu.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveBilluButton();
+        }, { passive: false });
+        btnBillu.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveBilluButton();
+        });
+
+        function buildDecorations() {
+            const bannerColors = ['#fde047', '#f472b6', '#22d3ee', '#34d399', '#c084fc', '#fb923c'];
+            const topText = 'HAPPY BIRTHDAY';
+            const bottomText = 'BILLU!';
+            const buntingRowTop = document.getElementById('buntingRowTop');
+            const buntingRowBottom = document.getElementById('buntingRowBottom');
+
+            buntingRowTop.innerHTML = '';
+            buntingRowBottom.innerHTML = '';
+
+            topText.split('').forEach((ch, idx) => {
+                const flag = document.createElement('div');
+                flag.className = 'flag';
+                flag.style.background = ch === ' ' ? 'transparent' : bannerColors[idx % bannerColors.length];
+                flag.textContent = ch === ' ' ? '' : ch;
+                buntingRowTop.appendChild(flag);
+            });
+
+            bottomText.split('').forEach((ch, idx) => {
+                const flag = document.createElement('div');
+                flag.className = 'flag';
+                flag.style.background = bannerColors[(idx + 2) % bannerColors.length];
+                flag.textContent = ch;
+                buntingRowBottom.appendChild(flag);
+            });
+
+            const bulbColors = ['#fde047', '#f472b6', '#38bdf8', '#34d399', '#fb923c', '#c084fc'];
+            fairyLights.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = 'bulb';
+                const col = bulbColors[i % bulbColors.length];
+                bulb.style.background = col;
+                bulb.style.boxShadow = `0 0 12px ${col}`;
+                bulb.style.animationDelay = `${(i % 5) * 0.22}s`;
+                fairyLights.appendChild(bulb);
+            }
+        }
+        buildDecorations();
+
+        /* =========================================================
+           SELF-CONTAINED ANIMATED VIDEO CLIP ENGINE (NO LOCAL FILES)
+        ========================================================= */
+        function createAnimatedMemoryCanvas(clipId = 0, durationMs = 9000) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 360;
+            const ctx = canvas.getContext('2d');
+            const start = performance.now();
+            let rafId = null;
+
+            const scenes = [
+                {
+                    title: 'ROBLOX LOBBY CHAOS',
+                    tag: 'Billu_Boxer & Khonshu',
+                    bg1: '#0f172a',
+                    bg2: '#312e81',
+                    accent: '#38bdf8'
+                },
+                {
+                    title: 'LATE NIGHT HIGHWAY VIBE',
+                    tag: 'Zero Lag • Best Bro',
+                    bg1: '#1e1b4b',
+                    bg2: '#831843',
+                    accent: '#f472b6'
+                },
+                {
+                    title: 'SQUAD DANCE SYNC',
+                    tag: 'R6 / R15 Legend Mode',
+                    bg1: '#064e3b',
+                    bg2: '#1d4ed8',
+                    accent: '#fde047'
+                }
+            ];
+            const scene = scenes[clipId % scenes.length];
+
+            function drawBlockyAvatar(x, y, shirtColor, headColor, t, hopOffset) {
+                const bob = Math.sin(t * 5.2 + hopOffset) * 10;
+                ctx.save();
+                ctx.translate(x, y + bob);
+                // Shadow
+                ctx.fillStyle = 'rgba(0,0,0,0.35)';
+                ctx.beginPath();
+                ctx.ellipse(0, 74, 28, 8, 0, 0, Math.PI * 2);
+                ctx.fill();
+                // Legs
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-20, 32, 16, 36);
+                ctx.fillRect(4, 32, 16, 36);
+                // Torso
+                ctx.fillStyle = shirtColor;
+                ctx.fillRect(-24, -12, 48, 46);
+                // Arms clapping
+                const swing = Math.sin(t * 8 + hopOffset) * 0.55;
+                ctx.save();
+                ctx.translate(-30, -6);
+                ctx.rotate(-0.6 + swing);
+                ctx.fillStyle = headColor;
+                ctx.fillRect(-7, 0, 14, 34);
+                ctx.restore();
+                ctx.save();
+                ctx.translate(30, -6);
+                ctx.rotate(0.6 - swing);
+                ctx.fillStyle = headColor;
+                ctx.fillRect(-7, 0, 14, 34);
+                ctx.restore();
+                // Head
+                ctx.fillStyle = headColor;
+                ctx.fillRect(-20, -56, 40, 40);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(-10, -42, 6, 6);
+                ctx.fillRect(6, -42, 6, 6);
+                ctx.fillRect(-8, -27, 16, 4);
+                ctx.restore();
+            }
+
+            function render(now) {
+                if (!canvas.isConnected) return;
+                const elapsed = now - start;
+                const t = elapsed / 1000;
+                const progress = Math.min(1, elapsed / durationMs);
+
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, scene.bg1);
+                grad.addColorStop(1, scene.bg2);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Moving studio grid
+                ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+                ctx.lineWidth = 1;
+                const gridOffset = (t * 24) % 40;
+                for (let x = -gridOffset; x < canvas.width; x += 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, canvas.height);
+                    ctx.stroke();
+                }
+
+                // Floating sparkles
+                for (let i = 0; i < 16; i++) {
+                    const sx = ((i * 97 + t * 38) % (canvas.width + 40)) - 20;
+                    const sy = 50 + ((i * 53 + Math.sin(t * 2 + i) * 28) % 210);
+                    ctx.fillStyle = i % 2 === 0 ? '#fde047' : scene.accent;
+                    ctx.globalAlpha = 0.45 + 0.4 * Math.sin(t * 3 + i);
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 3 + (i % 3), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+
+                // Characters
+                drawBlockyAvatar(190, 235, '#10b981', '#fde047', t, 0);
+                drawBlockyAvatar(320, 228, '#ec4899', '#fdba74', t, 1.4);
+                drawBlockyAvatar(450, 235, '#38bdf8', '#fef08a', t, 2.8);
+
+                // Top & bottom clip HUD
+                ctx.fillStyle = 'rgba(0,0,0,0.45)';
+                ctx.fillRect(0, 0, canvas.width, 46);
+                ctx.fillRect(0, canvas.height - 44, canvas.width, 44);
+
+                ctx.fillStyle = '#fde047';
+                ctx.font = '700 16px Fredoka, sans-serif';
+                ctx.fillText(`▶ ${scene.title}`, 18, 29);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '600 14px Fredoka, sans-serif';
+                ctx.fillText(`${scene.tag}  •  Happy Birthday Billu!`, 18, canvas.height - 16);
+
+                // Progress bar
+                ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                ctx.fillRect(0, canvas.height - 5, canvas.width, 5);
+                ctx.fillStyle = scene.accent;
+                ctx.fillRect(0, canvas.height - 5, canvas.width * progress, 5);
+
+                rafId = requestAnimationFrame(render);
+            }
+
+            rafId = requestAnimationFrame(render);
+            return canvas;
+        }
+
+        function openMediaModal(item, isAd = false, onClose = null) {
+            modalCloseCallback = onClose;
+            mediaModalBadge.textContent = isAd ? '📺 SPONSORED BIRTHDAY AD' : '🎬 RANDOM BALLOON MEMORY!';
+            mediaModalTitle.textContent = isAd ? 'Watch This Ad to Blow Candles!' : (item.caption || 'Surprise Clip!');
+            mediaModalSub.textContent = isAd ? 'Sponsored by Lasi Enterprises 😎' : (item.sub || 'From Lasi to Billu');
+            mediaModalStage.innerHTML = '';
+
+            const attachAnimatedClip = () => {
+                mediaModalStage.innerHTML = '';
+                mediaModalStage.appendChild(createAnimatedMemoryCanvas(item.clipId || 0, 7500));
+            };
+
+            if (item.type === 'video') {
+                const isDirectStream = /\.(mp4|webm|ogg)(\?|$)/i.test(item.src || '');
+                if (!isDirectStream) {
+                    attachAnimatedClip();
+                } else {
+                    const video = document.createElement('video');
+                    video.src = item.src;
+                    video.autoplay = true;
+                    video.controls = true;
+                    video.playsInline = true;
+                    video.muted = false;
+                    video.addEventListener('error', attachAnimatedClip, { once: true });
+                    mediaModalStage.appendChild(video);
+                    video.play().catch(() => {
+                        video.muted = true;
+                        video.play().catch(attachAnimatedClip);
+                    });
+                }
+            } else {
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.caption || 'Memory';
+                img.addEventListener('error', attachAnimatedClip, { once: true });
+                mediaModalStage.appendChild(img);
+            }
+
+            if (isAd) {
+                let remaining = 5;
+                btnCloseMediaModal.disabled = true;
+                btnCloseMediaModal.textContent = `Unlocking Candles in ${remaining}s...`;
+                clearInterval(adCountdownTimer);
+                adCountdownTimer = setInterval(() => {
+                    remaining -= 1;
+                    if (remaining <= 0) {
+                        clearInterval(adCountdownTimer);
+                        btnCloseMediaModal.disabled = false;
+                        btnCloseMediaModal.textContent = 'Ad Done! Blow Candles Now 💨';
+                    } else {
+                        btnCloseMediaModal.textContent = `Unlocking Candles in ${remaining}s...`;
+                    }
+                }, 1000);
+            } else {
+                clearInterval(adCountdownTimer);
+                btnCloseMediaModal.disabled = false;
+                btnCloseMediaModal.textContent = 'Close & Continue 🎉';
+            }
+
+            mediaModal.classList.remove('hidden');
+        }
+
+        btnCloseMediaModal.addEventListener('click', () => {
+            clearInterval(adCountdownTimer);
+            const vid = mediaModalStage.querySelector('video');
+            if (vid) vid.pause();
+            mediaModal.classList.add('hidden');
+            if (typeof modalCloseCallback === 'function') {
+                const cb = modalCloseCallback;
+                modalCloseCallback = null;
+                cb();
+            }
+        });
+
+        function spawnBalloonBurst(x, y, color) {
+            for (let i = 0; i < 10; i++) {
+                const p = document.createElement('div');
+                p.className = 'pop-particle';
+                const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+                const dist = 36 + Math.random() * 44;
+                p.style.left = `${x}px`;
+                p.style.top = `${y}px`;
+                p.style.width = `${6 + Math.random() * 6}px`;
+                p.style.height = p.style.width;
+                p.style.background = color;
+                p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 600);
+            }
+        }
+
+        function spawnRewardLabel(x, y, text) {
+            const label = document.createElement('div');
+            label.className = 'pop-reward';
+            label.textContent = text;
+            label.style.left = `${x}px`;
+            label.style.top = `${y}px`;
+            document.body.appendChild(label);
+            setTimeout(() => label.remove(), 800);
+        }
+
+        function spawnBalloon() {
+            if (stage2.classList.contains('hidden')) return;
+            const palette = ['#f43f5e', '#38bdf8', '#facc15', '#34d399', '#c084fc', '#fb923c'];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            const isVideoBalloon = Math.random() < 0.38;
+            const photoMemories = defaultMemories.filter((m) => m.type === 'image');
+            const thumbSrc = photoMemories.length
+                ? photoMemories[Math.floor(Math.random() * photoMemories.length)].src
+                : '';
+
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = `${6 + Math.random() * 84}%`;
+            const duration = 5.5 + Math.random() * 3.5;
+            balloon.style.animationDuration = `${duration}s`;
+
+            balloon.innerHTML = `
+                <svg width="76" height="106" viewBox="0 0 76 106" aria-hidden="true">
+                    <path d="M38 4 C58 4 70 20 70 40 C70 61 52 75 38 78 C24 75 6 61 6 40 C6 20 18 4 38 4 Z" fill="${color}" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+                    <polygon points="33,78 43,78 38,85" fill="${color}"/>
+                    <path d="M38 85 Q33 95 41 105" stroke="rgba(255,255,255,0.65)" stroke-width="2" fill="none"/>
+                </svg>
+                ${thumbSrc ? `<img class="balloon-photo-thumb" src="${thumbSrc}" alt="Memory" onerror="this.style.display='none'">` : ''}
+                ${isVideoBalloon ? `<div class="video-balloon-badge">🎬</div>` : ''}
+            `;
+
+            balloon.addEventListener('click', (e) => {
+                const rect = balloon.getBoundingClientRect();
+                const cx = e.clientX || rect.left + rect.width / 2;
+                const cy = e.clientY || rect.top + rect.height / 2;
+                playPopSound();
+                spawnBalloonBurst(cx, cy, color);
+                balloon.remove();
+
+                if (poppedCount < GOAL_BALLOONS) {
+                    poppedCount += 1;
+                    missionCountEl.textContent = `${poppedCount} / ${GOAL_BALLOONS}`;
+                    progressFill.style.width = `${Math.min(100, (poppedCount / GOAL_BALLOONS) * 100)}%`;
+                    spawnRewardLabel(cx, cy, isVideoBalloon ? '🎬 +1 Memory!' : '+1 Balloon! 🎈');
+
+                    if (poppedCount >= GOAL_BALLOONS) {
+                        playUnlockFanfare();
+                        launchConfetti(90);
+                        balloonHint.classList.add('hidden');
+                        unlockBanner.classList.remove('hidden');
+                    }
+                }
+
+                if (isVideoBalloon && defaultMemories.length) {
+                    const pick = defaultMemories[Math.floor(Math.random() * defaultMemories.length)];
+                    openMediaModal(pick, false);
+                }
+            });
+
+            balloonLayer.appendChild(balloon);
+            setTimeout(() => balloon.remove(), duration * 1000 + 250);
+        }
+
+        function startBalloonMission() {
+            clearInterval(balloonInterval);
+            balloonLayer.innerHTML = '';
+            for (let i = 0; i < 4; i++) setTimeout(spawnBalloon, i * 260);
+            balloonInterval = setInterval(spawnBalloon, 950);
+        }
+
+        btnLasi.addEventListener('click', () => {
+            getAudioCtx();
+            playUnlockFanfare();
+            billuEscaping = false;
+            btnBillu.style.display = 'none';
+            stage1.classList.add('hidden');
+            stage2.classList.remove('hidden');
+            launchConfetti(65);
+            startBalloonMission();
+        });
+
+        btnGoRoom.addEventListener('click', () => {
+            clearInterval(balloonInterval);
+            balloonLayer.innerHTML = '';
+            stage2.classList.add('hidden');
+            stage3.classList.remove('hidden');
+            playUnlockFanfare();
+        });
+
+        function checkDecorComplete() {
+            if (decorState.banners && decorState.lights && decorState.people) {
+                cakeContainer.classList.add('show');
+                controlsTitle.textContent = '🎂 Cake is ready! Watch a quick ad to blow the candles!';
+                if (!adWatched) {
+                    btnWatchAd.classList.remove('hidden');
+                } else {
+                    btnBlowCandles.classList.remove('hidden');
+                }
+            }
+        }
+
+        btnWatchAd.addEventListener('click', () => {
+            const adPool = defaultMemories.length ? defaultMemories : [{ type: 'image', src: '', caption: 'Billu Birthday Ad!' }];
+            const adClip = adPool[Math.floor(Math.random() * adPool.length)];
+            openMediaModal(adClip, true, () => {
+                adWatched = true;
+                btnWatchAd.classList.add('hidden');
+                btnBlowCandles.classList.remove('hidden');
+                controlsTitle.textContent = '🕯️ Ad finished! Make a wish and blow the candles!';
+            });
+        });
+
+        btnAddBanners.addEventListener('click', () => {
+            if (decorState.banners) return;
+            decorState.banners = true;
+            bannersContainer.classList.add('show');
+            btnAddBanners.disabled = true;
+            btnAddBanners.textContent = 'Banners Added ✅';
+            playTone(523.25, 0.15);
+            checkDecorComplete();
+        });
+
+        btnAddLights.addEventListener('click', () => {
+            if (decorState.lights) return;
+            decorState.lights = true;
+            roomScene.classList.add('lights-on');
+            fairyLights.classList.add('show');
+            btnAddLights.disabled = true;
+            btnAddLights.textContent = 'Lights On ✅';
+            playTone(659.25, 0.15);
+            checkDecorComplete();
+        });
+
+        btnInvitePeople.addEventListener('click', () => {
+            if (decorState.people) return;
+            decorState.people = true;
+            document.querySelectorAll('.roblox-friend').forEach((f, i) => {
+                setTimeout(() => f.classList.add('show'), i * 140);
+            });
+            btnInvitePeople.disabled = true;
+            btnInvitePeople.textContent = 'Friends Here ✅';
+            playClap();
+            checkDecorComplete();
+        });
+
+        /* =========================================================
+           6. STAGE 4: BLOW THE CANDLES & FINALE
+        ========================================================= */
+        btnBlowCandles.addEventListener('click', () => {
+            if (candlesBlown) return;
+            candlesBlown = true;
+
+            playBlowAndCheer();
+
+            // Extinguish all flames & emit rising smoke puffs
+            document.querySelectorAll('.candle').forEach((candle) => {
+                const flame = candle.querySelector('.flame');
+                if (flame) flame.classList.add('out');
+
+                for (let s = 0; s < 3; s++) {
+                    const smoke = document.createElement('div');
+                    smoke.className = 'smoke-puff';
+                    smoke.style.setProperty('--sx', `${(Math.random() - 0.5) * 28}px`);
+                    smoke.style.animationDelay = `${s * 0.14}s`;
+                    candle.appendChild(smoke);
+                    setTimeout(() => smoke.remove(), 1600);
+                }
+            });
+
+            // Everyone shouts celebratory text!
+            document.querySelectorAll('.speech-bubble').forEach((bubble, i) => {
+                bubble.textContent = i % 2 === 0
+                    ? 'YAY!! Happy Birthday Billu! 🎉🎂'
+                    : 'WOOHOO! PARTY TIME! 🥳';
+            });
+
+            btnBlowCandles.classList.add('hidden');
+            controlsTitle.textContent = '🎉 Happy Birthday Billu! 🎉';
+            finaleCard.classList.remove('hidden');
+
+            // Huge confetti explosion!
+            launchConfetti(180);
+        });
+
+        /* =========================================================
+           6B. STAGE 5: HEART-TOUCHING RANDOM MEMORIES SHOWCASE
+        ========================================================= */
+        const defaultMemories = [
+            {
+                type: 'image',
+                src: 'https://i.ibb.co/GfmqQXzd/GEM-PHOTO-1.jpg',
+                caption: 'Goofy Roblox Nights 🎮',
+                sub: 'Lasi, Khonshu & the squad chilling together'
+            },
+            {
+                type: 'image',
+                src: 'https://i.ibb.co/YF6SgV7y/GEM-PHOTO-2.jpg',
+                caption: 'Squad Chaos ⚡',
+                sub: 'Pure unstoppable Roblox energy'
+            },
+            {
+                type: 'image',
+                src: 'https://i.ibb.co/3YFdcmFy/GEM-PHOTO-3.jpg',
+                caption: 'The Birthday Legend himself 👑',
+                sub: 'Still second to Lasi though 😎'
+            },
+            {
+                type: 'video',
+                clipId: 0,
+                src: 'https://gofile.io/d/hqeZ7Yed',
+                caption: 'Unforgettable Clips 🎬',
+                sub: 'Auto-playing Roblox & squad reel (no local files needed)'
+            },
+            {
+                type: 'video',
+                clipId: 1,
+                src: 'https://gofile.io/d/hqeZ7Yed',
+                caption: 'Late Night Highway Reel 🚗✨',
+                sub: 'Playing automatically for everyone'
+            },
+            {
+                type: 'video',
+                clipId: 2,
+                src: 'https://gofile.io/d/hqeZ7Yed',
+                caption: 'Squad Dance Party 🕺🔥',
+                sub: 'Synced animations & laughs'
+            }
+        ];
+
+        let memoriesQueue = [];
+        let currentMemIndex = 0;
+        let slideshowPlaying = true;
+        let photoTimer = null;
+        let heartsInterval = null;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function spawnFloatingHeart() {
+            const icons = ['💖', '✨', '💛', '💜', '🤍', '⭐'];
+            const el = document.createElement('div');
+            el.className = 'floating-heart';
+            el.textContent = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = (4 + Math.random() * 92) + '%';
+            el.style.fontSize = (0.95 + Math.random() * 1.1) + 'rem';
+            el.style.animationDuration = (6 + Math.random() * 5) + 's';
+            heartsLayer.appendChild(el);
+            setTimeout(() => el.remove(), 11000);
+        }
+
+        function renderQueueDots() {
+            queueDotsEl.innerHTML = '';
+            memoriesQueue.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'queue-dot' + (idx === currentMemIndex ? ' active' : '');
+                dot.title = `Go to memory ${idx + 1}`;
+                dot.addEventListener('click', () => showMemory(idx));
+                queueDotsEl.appendChild(dot);
+            });
+        }
+
+        function clearPhotoTimer() {
+            if (photoTimer) {
+                clearTimeout(photoTimer);
+                photoTimer = null;
+            }
+        }
+
+        function showMemory(index) {
+            clearPhotoTimer();
+            if (!memoriesQueue.length) return;
+
+            currentMemIndex = (index + memoriesQueue.length) % memoriesQueue.length;
+            const item = memoriesQueue[currentMemIndex];
+
+            // Clear old media cleanly
+            const badge = document.getElementById('memoryBadge');
+            memoryMediaStage.innerHTML = '';
+            const newBadge = document.createElement('span');
+            newBadge.id = 'memoryBadge';
+            newBadge.className = 'memory-badge';
+            newBadge.textContent = `Memory ${currentMemIndex + 1} / ${memoriesQueue.length}`;
+            memoryMediaStage.appendChild(newBadge);
+
+            memoryCaptionEl.textContent = item.caption || 'Special Memory 💖';
+            memorySubEl.textContent = item.sub || 'From Lasi to Billu';
+            memoryTypeIconEl.textContent = item.type === 'video' ? '🎬' : '📸';
+
+            const attachStageClip = () => {
+                memoryMediaStage.querySelectorAll('video, img, canvas, .memory-fallback').forEach((el) => el.remove());
+                const clipCanvas = createAnimatedMemoryCanvas(item.clipId || 0, 9000);
+                memoryMediaStage.appendChild(clipCanvas);
+                if (slideshowPlaying) {
+                    photoTimer = setTimeout(() => showMemory(currentMemIndex + 1), 7000);
+                }
+            };
+
+            if (item.type === 'video') {
+                const isDirectStream = /\.(mp4|webm|ogg)(\?|$)/i.test(item.src || '');
+                if (!isDirectStream) {
+                    attachStageClip();
+                } else {
+                    const video = document.createElement('video');
+                    video.src = item.src;
+                    video.playsInline = true;
+                    video.autoplay = true;
+                    video.controls = true;
+                    video.muted = !musicPlaying;
+
+                    video.addEventListener('error', attachStageClip, { once: true });
+                    video.addEventListener('ended', () => {
+                        if (slideshowPlaying) showMemory(currentMemIndex + 1);
+                    });
+
+                    memoryMediaStage.appendChild(video);
+                    video.play().catch(() => {
+                        video.muted = true;
+                        video.play().catch(attachStageClip);
+                    });
+                }
+            } else {
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.caption || 'Memory';
+                img.className = 'ken-burns';
+                img.addEventListener('error', attachStageClip, { once: true });
+                memoryMediaStage.appendChild(img);
+
+                if (slideshowPlaying) {
+                    photoTimer = setTimeout(() => showMemory(currentMemIndex + 1), 5000);
+                }
+            }
+
+            renderQueueDots();
+        }
+
+        function enterMemoriesStage() {
+            clearInterval(balloonInterval);
+            balloonLayer.innerHTML = '';
+            if (billuEscaping) btnBillu.style.display = 'none';
+
+            stage1.classList.add('hidden');
+            stage2.classList.add('hidden');
+            stage3.classList.add('hidden');
+            stage5.classList.remove('hidden');
+            btnQuickMemories.classList.add('hidden');
+
+            if (memoriesQueue.length === 0) {
+                memoriesQueue = shuffleArray(defaultMemories);
+            }
+            slideshowPlaying = true;
+            btnTogglePlay.textContent = '⏸ Pause';
+
+            showMemory(0);
+            startAmbientMusic();
+
+            if (!heartsInterval) {
+                for (let i = 0; i < 6; i++) setTimeout(spawnFloatingHeart, i * 350);
+                heartsInterval = setInterval(spawnFloatingHeart, 950);
+            }
+        }
+
+        btnQuickMemories.addEventListener('click', enterMemoriesStage);
+        btnGoMemories.addEventListener('click', enterMemoriesStage);
+
+        btnPrevMem.addEventListener('click', () => {
+            showMemory(currentMemIndex - 1);
+        });
+
+        btnShuffleNext.addEventListener('click', () => {
+            if (memoriesQueue.length <= 1) return;
+            let nextIdx;
+            do {
+                nextIdx = Math.floor(Math.random() * memoriesQueue.length);
+            } while (nextIdx === currentMemIndex);
+            showMemory(nextIdx);
+        });
+
+        btnTogglePlay.addEventListener('click', () => {
+            slideshowPlaying = !slideshowPlaying;
+            btnTogglePlay.textContent = slideshowPlaying ? '⏸ Pause' : '▶ Play';
+            if (slideshowPlaying) {
+                showMemory(currentMemIndex);
+            } else {
+                clearPhotoTimer();
+                const vid = memoryMediaStage.querySelector('video');
+                if (vid) vid.pause();
+            }
+        });
+
+        btnToggleMusic.addEventListener('click', () => {
+            if (musicPlaying) {
+                stopAmbientMusic();
+            } else {
+                startAmbientMusic();
+            }
+        });
+
+        musicVolume.addEventListener('input', (e) => {
+            if (musicMasterGain) {
+                musicMasterGain.gain.value = parseFloat(e.target.value) * 0.42;
+            }
+        });
+
+        // Local file loader fallback so user can pick photos/videos directly
+        localMediaInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            const loaded = files.map((file, idx) => ({
+                type: file.type.startsWith('video/') ? 'video' : 'image',
+                src: URL.createObjectURL(file),
+                name: file.name,
+                caption: file.type.startsWith('video/')
+                    ? `Special Clip #${idx + 1} 🎬`
+                    : `Sweet Memory #${idx + 1} 💖`,
+                sub: file.name
+            }));
+
+            memoriesQueue = shuffleArray(loaded);
+            slideshowPlaying = true;
+            btnTogglePlay.textContent = '⏸ Pause';
+            showMemory(0);
+        });
+
+        /* =========================================================
+           7. CONFETTI CANVAS
+        ========================================================= */
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti(count) {
+            const colors = ['#fde047', '#f43f5e', '#34d399', '#38bdf8', '#c084fc', '#fb923c', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * confettiCanvas.height * 0.35,
+                    w: 6 + Math.random() * 8,
+                    h: 8 + Math.random() * 10,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: 3 + Math.random() * 5,
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12
+                });
+            }
+            if (!confettiRaf) animateConfetti();
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces = confettiPieces.filter((p) => p.y < confettiCanvas.height + 40);
+
+            confettiPieces.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vRot;
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rot * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                confettiCtx.restore();
+            });
+
+            if (confettiPieces.length > 0) {
+                confettiRaf = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiRaf = null;
+            }
+        }
+
+        /* =========================================================
+           8. REPLAY PARTY (RESET EVERYTHING TO STAGE 1)
+        ========================================================= */
+        function replayFullParty() {
+            clearInterval(balloonInterval);
+            clearPhotoTimer();
+            stopAmbientMusic();
+            if (heartsInterval) {
+                clearInterval(heartsInterval);
+                heartsInterval = null;
+            }
+            heartsLayer.innerHTML = '';
+            balloonLayer.innerHTML = '';
+            confettiPieces = [];
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            // Reset Stage 1
+            billuEscaping = false;
+            tauntIndex = 0;
+            tauntText.textContent = '';
+            btnBillu.style.display = 'inline-block';
+            btnBillu.style.position = '';
+            btnBillu.style.left = '';
+            btnBillu.style.top = '';
+            btnBillu.style.transform = '';
+            billuSlot.appendChild(btnBillu);
+
+            // Reset Stage 2
+            poppedCount = 0;
+            missionCountEl.textContent = `0 / ${GOAL_BALLOONS}`;
+            progressFill.style.width = '0%';
+            balloonHint.classList.remove('hidden');
+            unlockBanner.classList.add('hidden');
+
+            // Reset Stage 3 & 4
+            decorState = { banners: false, lights: false, people: false };
+            candlesBlown = false;
+            adWatched = false;
+            clearInterval(adCountdownTimer);
+            mediaModal.classList.add('hidden');
+            bannersContainer.classList.remove('show');
+            roomScene.classList.remove('lights-on');
+            fairyLights.classList.remove('show');
+            cakeContainer.classList.remove('show');
+            document.querySelectorAll('.roblox-friend').forEach((f) => f.classList.remove('show'));
+            document.querySelectorAll('.flame').forEach((fl) => fl.classList.remove('out'));
+
+            const defaultQuotes = [
+                'HAPPY BIRTHDAY BILLU!',
+                '*clap clap clap*',
+                'WOOHOO! 🎉',
+                'LASI & BILLU W!'
+            ];
+            document.querySelectorAll('.speech-bubble').forEach((b, i) => {
+                b.textContent = defaultQuotes[i] || 'WOOHOO!';
+            });
+
+            btnAddBanners.disabled = false;
+            btnAddBanners.textContent = 'Add Banners 🚩';
+            btnAddLights.disabled = false;
+            btnAddLights.textContent = 'Add Lights ✨';
+            btnInvitePeople.disabled = false;
+            btnInvitePeople.textContent = 'Invite People 🧑‍🤝‍🧑';
+            btnWatchAd.classList.add('hidden');
+            btnBlowCandles.classList.add('hidden');
+            finaleCard.classList.add('hidden');
+            controlsTitle.textContent = "Let's Decor the Room! Tap the buttons below 👇";
+
+            stage5.classList.add('hidden');
+            stage3.classList.add('hidden');
+            stage2.classList.add('hidden');
+            stage1.classList.remove('hidden');
+            btnQuickMemories.classList.remove('hidden');
+        }
+
+        btnReplay.addEventListener('click', replayFullParty);
+        btnReplayFromMem.addEventListener('click', replayFullParty);
+    </script>
+</body>
+</html>
